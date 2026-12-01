@@ -5,7 +5,8 @@
 //
 // Safe to run again: it reuses the sign-in if it exists (the password is
 // left alone), and replaces the floor plan and listing with venue.mjs.
-// A new sign-in gets a random password, printed once at the end.
+// A new sign-in gets a random password, printed once at the end. Add
+// --new-password to give an existing sign-in a fresh random password too.
 
 import { randomBytes } from "node:crypto";
 
@@ -41,6 +42,11 @@ let user;
 try {
   user = await auth.getUserByEmail(LOGIN_EMAIL);
   console.log(`Using the existing sign-in ${LOGIN_EMAIL}.`);
+  if (process.argv.includes("--new-password")) {
+    password = randomBytes(12).toString("base64url");
+    await auth.updateUser(user.uid, { password });
+    console.log("Set a new password.");
+  }
 } catch (error) {
   if (error.code !== "auth/user-not-found") throw error;
   password = randomBytes(12).toString("base64url");
