@@ -143,8 +143,6 @@ export default function GamesScreen() {
     }
   };
 
-  const today = localNow(timezone, Date.now()).date;
-
   return (
     <Screen>
       <Title>Games and deals</Title>
@@ -160,7 +158,7 @@ export default function GamesScreen() {
             ? () =>
                 change({
                   ...events,
-                  games: [...events.games, { id: newId(), date: today, time: "13:00", title: "", league: "NFL", note: "" }],
+                  games: [...events.games, { id: newId(), date: localNow(timezone, Date.now()).date, time: "13:00", title: "", league: "NFL", note: "" }],
                 })
             : undefined
         }

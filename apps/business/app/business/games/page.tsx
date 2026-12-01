@@ -74,14 +74,12 @@ export default function GamesPage() {
     setMessage(null);
   };
 
-  const today = localNow(timezone, Date.now()).date;
-
   const addGame = () =>
     change({
       ...events,
       games: [
         ...events.games,
-        { id: newId(), date: today, time: "13:00", title: "", league: "NFL", note: "" },
+        { id: newId(), date: localNow(timezone, Date.now()).date, time: "13:00", title: "", league: "NFL", note: "" },
       ],
     });
 
