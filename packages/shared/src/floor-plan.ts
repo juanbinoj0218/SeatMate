@@ -13,7 +13,8 @@ export type MarkerType =
   | "wall"
   | "poolTable"
   | "darts"
-  | "bowlingLane";
+  | "bowlingLane"
+  | "tv";
 
 export type FloorMarker = {
   id: string;
@@ -96,6 +97,11 @@ export const MARKERS: Record<
     width: 72,
     height: 190,
   },
+  tv: {
+    label: "TV",
+    width: 96,
+    height: 40,
+  },
 };
 
 // Markers that staff can mark as open or in use.
@@ -165,6 +171,8 @@ export const markerClassName = (type: MarkerType) => {
       return "bg-rose-50 border-rose-300 text-rose-800 rounded-full";
     case "bowlingLane":
       return "bg-amber-100 border-amber-300 text-amber-900 rounded-md shadow-sm";
+    case "tv":
+      return "bg-slate-800 border-slate-950 text-slate-100 rounded-md";
     default:
       return "bg-white border-gray-300 text-[#101811] rounded-xl shadow-sm";
   }

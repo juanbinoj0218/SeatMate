@@ -3,6 +3,7 @@ import { collection, onSnapshot, Timestamp } from "firebase/firestore";
 import NetInfo from "@react-native-community/netinfo";
 
 import { getOpenStatus, type Hours } from "@seatmate/shared/business-hours";
+import { readVenueEvents, type VenueEvents } from "@seatmate/shared/venue-events";
 import { isBar, isBarbershop, isBowlingAlley } from "@seatmate/shared/floor-plan";
 
 import { db, firebaseConfigured } from "@/lib/firebase";
@@ -23,6 +24,8 @@ export type Place = {
   imageUrl: string;
   hours?: Hours;
   timezone?: string;
+  // Games on the screens, happy hour and special times.
+  venueEvents: VenueEvents;
 };
 
 export type SeatSummary = {
@@ -54,6 +57,7 @@ export function toPlace(slug: string, data: Record<string, unknown>): Place {
     imageUrl: absoluteImage(String(data.imageUrl || data.coverImageUrl || data.photoUrl || "")),
     hours: typeof data.hours === "object" && data.hours ? (data.hours as Hours) : undefined,
     timezone: typeof data.timezone === "string" ? data.timezone : undefined,
+    venueEvents: readVenueEvents(data.venueEvents),
   };
 }
 

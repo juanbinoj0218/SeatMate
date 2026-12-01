@@ -310,7 +310,8 @@ service cloud.firestore {
 
       // Admin can edit anything.
       //
-      // Owner can only update public hours and the cover photo link.
+      // Owner can only update public hours, the cover photo link, and their
+      // games, happy hours and special times.
       allow update: if isAdmin()
         || (
           signedIn()
@@ -327,6 +328,8 @@ service cloud.firestore {
               "hoursUpdatedAt",
               "imageUrl",
               "imageUpdatedAt",
+              "venueEvents",
+              "venueEventsUpdatedAt",
               "updatedAt"
             ])
           // A new cover photo must be the owner's own uploaded photo,

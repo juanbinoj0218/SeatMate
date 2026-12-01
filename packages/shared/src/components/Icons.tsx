@@ -13,6 +13,7 @@ import {
   Smile,
   Target,
   Toilet,
+  Tv,
   type LucideIcon,
   type LucideProps,
 } from "lucide-react";
@@ -36,6 +37,7 @@ export const MARKER_ICONS: Record<MarkerType, LucideIcon | null> = {
   poolTable: CircleDot,
   darts: Target,
   bowlingLane: Disc3,
+  tv: Tv,
 };
 
 export const CROWD_ICONS: Record<CrowdLevel, LucideIcon> = {

@@ -13,6 +13,7 @@ import {
   Smile,
   Target,
   Toilet,
+  Tv,
   type LucideIcon,
 } from "lucide-react-native";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
@@ -195,6 +196,7 @@ const MARKER_ICONS: Record<MarkerType, LucideIcon | null> = {
   poolTable: CircleDot,
   darts: Target,
   bowlingLane: Disc3,
+  tv: Tv,
 };
 
 export function MarkerIcon({ type, size = 18, color = "#101811" }: { type: MarkerType; size?: number; color?: string }) {

@@ -29,7 +29,8 @@
     "./day-key": "./src/day-key.ts",
     "./app-links": "./src/app-links.ts",
     "./sms": "./src/sms.ts",
-    "./barbers": "./src/barbers.ts"
+    "./barbers": "./src/barbers.ts",
+    "./venue-events": "./src/venue-events.ts"
   },
   "peerDependencies": {
     "firebase": "^12.19.0",

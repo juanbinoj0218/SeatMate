@@ -14,6 +14,7 @@ import { AnimatedNumber, SpringFill } from "@/components/animated-number";
 import Barbers from "@/components/barbers";
 import CrowdMeter from "@/components/crowd-meter";
 import FloorView from "@/components/floor-view";
+import GamesAndDeals, { OnNowPills } from "@/components/games-and-deals";
 import { BackIcon, BigIcons, ClockIcon, DirectionsIcon, FloorPlanIcon, HeartIcon, PinIcon, PlaceTypeIcon, ScissorsIcon, ShareIcon } from "@/components/icons";
 import LiveDot from "@/components/live-dot";
 import SeatAlertButton from "@/components/seat-alert-button";
@@ -227,6 +228,7 @@ export default function PlaceScreen() {
               ) : null}
             </View>
           )}
+          <OnNowPills events={place.venueEvents} timezone={place.timezone} now={now} />
 
           <View style={[styles.sectionHead, { marginTop: 24 }]}>
             <FloorPlanIcon size={22} />
@@ -366,6 +368,8 @@ export default function PlaceScreen() {
               ))}
             </Section>
           )}
+
+          <GamesAndDeals events={place.venueEvents} timezone={place.timezone} now={now} />
 
           {place.hours && (
             <>

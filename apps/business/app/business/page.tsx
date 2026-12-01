@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Scissors } from "lucide-react";
+import { ArrowRight, Scissors, Tv } from "lucide-react";
 
 import SeatMateMark from "@seatmate/shared/components/SeatMateMark";
 import { useEffect, useState } from "react";
@@ -311,6 +311,15 @@ export default function BusinessDashboard() {
               Icon={({ className }) => <Scissors aria-hidden className={className} strokeWidth={1.7} />}
               description="Profiles, Instagram and photos of each barber's work, linked to their chair."
               onClick={() => router.push("/business/barbers")}
+            />
+          )}
+
+          {!isBarbershop(business.type) && (
+            <DashboardLink
+              title="Games and deals"
+              Icon={({ className }) => <Tv aria-hidden className={className} strokeWidth={1.7} />}
+              description="Games on your screens, happy hour and special nights."
+              onClick={() => router.push("/business/games")}
             />
           )}
 
