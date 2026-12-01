@@ -35,6 +35,7 @@ import TableWithSeats, {
 import { db } from "@seatmate/shared/firebase";
 import { barberPhotoPath } from "@seatmate/shared/barbers";
 import { readMarker, readTable } from "@seatmate/shared/floor-docs";
+import { happeningNow, readVenueEvents } from "@seatmate/shared/venue-events";
 import {
   type FloorMarker,
   MARKERS,
@@ -47,6 +48,7 @@ import {
 import AccountMenu from "@/components/account-menu";
 import BarbersSection, { BarberDialog, useBarbers } from "@/components/barbers-section";
 import CrowdMeter from "@/components/crowd-meter";
+import GamesAndDeals from "@/components/games-and-deals";
 import { useAccount } from "@/components/account-provider";
 import SeatAlertButton from "@/components/seat-alert-button";
 import SaveButton from "@/components/save-button";
@@ -83,6 +85,7 @@ type PublicBusiness = {
   photoUrl?: string;
   hours?: Hours;
   timezone?: string;
+  venueEvents?: unknown;
 };
 
 const PLACE_FALLBACK_IMAGES = [
@@ -467,6 +470,9 @@ const todaysHours =
       ]
     : undefined;
 
+const venueEvents = readVenueEvents(business.venueEvents);
+const onNow = happeningNow(venueEvents, business.timezone, now);
+
 const businessImage =
   business.imageUrl ||
   business.coverImageUrl ||
@@ -635,6 +641,18 @@ return (
                   </span>
                 )}
 
+                {onNow.liveGame && (
+                  <span className="rounded-full bg-black/70 px-3 py-1.5 text-sm font-semibold text-white">
+                    On the screens: {onNow.liveGame.title}
+                  </span>
+                )}
+
+                {onNow.happyHour && (
+                  <span className="rounded-full bg-amber-400 px-3 py-1.5 text-sm font-black text-[#101811]">
+                    {onNow.happyHour.title || "Happy hour"} now
+                  </span>
+                )}
+
                 {todaysHours && (
                   <span className="rounded-full bg-black/70 px-3 py-1.5 text-sm font-semibold text-white">
                     {todaysHours.closed
@@ -746,6 +764,10 @@ return (
             chairs={tables.filter((table) => table.shape === "barberChair")}
           />
         )}
+
+        {/* GAMES, HAPPY HOUR AND SPECIAL TIMES */}
+
+        <GamesAndDeals events={venueEvents} timezone={business.timezone} now={now} />
 
         {/* BUSINESS HOURS */}
 

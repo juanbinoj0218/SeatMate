@@ -40,6 +40,7 @@ import {
   Target,
   Timer,
   Toilet,
+  Tv,
   User,
   UtensilsCrossed,
   X,
@@ -112,6 +113,7 @@ const MARKER_ICONS: Record<MarkerType, LucideIcon | null> = {
   poolTable: CircleDot,
   darts: Target,
   bowlingLane: Disc3,
+  tv: Tv,
 };
 
 export function MarkerIcon({ type, size = 18, color = "#101811" }: { type: MarkerType; size?: number; color?: string }) {

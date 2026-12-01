@@ -71,6 +71,7 @@ export default function RootLayout() {
             <Stack.Screen name="barbers" options={{ title: "Barbers" }} />
             <Stack.Screen name="barber" options={{ title: "Barber" }} />
             <Stack.Screen name="hours" options={{ title: "Business hours" }} />
+            <Stack.Screen name="games" options={{ title: "Games and deals" }} />
             <Stack.Screen name="analytics" options={{ title: "Analytics" }} />
             <Stack.Screen name="qr" options={{ title: "QR code" }} />
             <Stack.Screen name="door" options={{ title: "Door counter" }} />

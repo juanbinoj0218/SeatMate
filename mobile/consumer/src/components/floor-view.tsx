@@ -41,6 +41,7 @@ const MARKER_LOOKS: Partial<Record<MarkerType, MarkerLook>> = {
   poolTable: { background: "#047857", border: "#6b3a14", text: "#fff", radius: 8, borderWidth: 6 },
   darts: { background: "#fff1f2", border: "#fda4af", text: "#9f1239", radius: 999 },
   bowlingLane: { background: "#fdf3d8", border: "#ecc879", text: "#78350f", radius: 6 },
+  tv: { background: "#1e293b", border: "#020617", text: "#f1f5f9", radius: 6 },
 };
 const DEFAULT_LOOK: MarkerLook = { background: "#fff", border: "#d6dad4", text: colors.ink, radius: 12 };
 

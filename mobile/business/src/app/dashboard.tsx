@@ -2,7 +2,7 @@ import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { Linking, StyleSheet, Text, View } from "react-native";
 import { router, type Href } from "expo-router";
 import { signOut } from "firebase/auth";
-import { Scissors } from "lucide-react-native";
+import { Scissors, Tv } from "lucide-react-native";
 import { doc, onSnapshot } from "firebase/firestore";
 
 import {
@@ -269,6 +269,15 @@ export default function DashboardScreen() {
             title="Barbers"
             text="Profiles, Instagram and photos of each barber's work, linked to their chair."
             href="/barbers"
+          />
+        )}
+        {!kind.barbershop && (
+          <MenuLink
+            Icon={Tv}
+            tile={["#f3f4f6", colors.ink]}
+            title="Games and deals"
+            text="Games on your screens, happy hour and special nights."
+            href="/games"
           />
         )}
         <MenuLink

@@ -60,6 +60,7 @@ type Business = {
   timezone?: string;
   googlePlaceId?: string;
   imageUrl?: string;
+  venueEvents?: unknown;
 };
 
 
@@ -457,6 +458,9 @@ export default function AdminPage() {
             : {}),
           ...(business.imageUrl
             ? { imageUrl: business.imageUrl }
+            : {}),
+          ...(business.venueEvents
+            ? { venueEvents: business.venueEvents }
             : {}),
         },
         { merge: true }
